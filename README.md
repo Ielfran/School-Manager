@@ -9,7 +9,7 @@ This application allows administrators and teachers to manage students, classes,
 
 | Dashboard | Add Student | View Exams |
 |------------|--------------|-------------|
-| ![Dashboard](public/image1.png) | ![Add Student](public/image2.png) | ![View Exams](public/image3.png) |
+| ![Dashboard](public/image1.png) | ![Student List](public/image2.png) | ![Entries](public/image3.png) |
 
 ---
 
