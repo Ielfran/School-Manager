@@ -1,0 +1,99 @@
+Absolutely! In **Laravel + Blade**, you can create a **reusable component** for any input field that has a **show/hide password toggle**. This is actually a cleaner approach than repeating the JavaScript in every form.
+
+Here’s how to do it step by step:
+
+---
+
+## 1️⃣ Create a Blade Component
+
+Run in terminal:
+
+```bash
+php artisan make:component PasswordInput
+```
+
+This creates:
+
+* `app/View/Components/PasswordInput.php` → the component class
+* `resources/views/components/password-input.blade.php` → the Blade template
+
+---
+
+## 2️⃣ Component Blade (`resources/views/components/password-input.blade.php`)
+
+```blade
+@props([
+    'label' => '',
+    'name' => 'password',
+    'id' => 'password',
+    'autocomplete' => 'new-password',
+    'required' => true,
+])
+
+<div class="relative mt-4">
+    <x-input-label :for="$id" :value="$label" />
+
+    <input id="{{ $id }}" name="{{ $name }}" type="password" {{ $required ? 'required' : '' }}
+           autocomplete="{{ $autocomplete }}"
+           {{ $attributes->merge(['class' => 'block mt-1 w-full pr-10']) }} />
+
+    <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500" onclick="togglePassword('{{ $id }}', this)">
+        Show
+    </button>
+
+    <x-input-error :messages="$errors->get($name)" class="mt-2" />
+</div>
+```
+
+---
+
+## 3️⃣ Add Global JS for Toggle
+
+In your main layout (`app.blade.php` or guest layout), add **once**:
+
+```html
+<script>
+    function togglePassword(id, btn) {
+        const input = document.getElementById(id);
+        if (input.type === 'password') {
+            input.type = 'text';
+            btn.textContent = 'Hide';
+        } else {
+            input.type = 'password';
+            btn.textContent = 'Show';
+        }
+    }
+</script>
+```
+
+✅ Now **all password fields** using this component will automatically have show/hide functionality.
+
+---
+
+## 4️⃣ Use the Component in Forms
+
+### Example: Login Form
+
+```blade
+<x-password-input label="Password" name="password" id="password" autocomplete="current-password" required />
+```
+
+### Example: Confirm Password in Register Form
+
+```blade
+<x-password-input label="Confirm Password" name="password_confirmation" id="password_confirmation" required />
+```
+
+---
+
+### ✅ Advantages
+
+1. **DRY**: No repeated JS or HTML in every form.
+2. **Customizable**: You can pass `label`, `id`, `name`, `required`, `autocomplete`, and extra classes.
+3. **Consistent UI**: All forms look and behave the same.
+
+---
+
+If you want, I can make an **even more polished version** that includes **Tailwind styling, eye icons instead of text, and dark mode support**, fully reusable for all Laravel forms.
+
+Do you want me to do that?

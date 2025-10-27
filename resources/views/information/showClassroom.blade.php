@@ -1,0 +1,24 @@
+<x-informationlayout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            {{ __('Classroom Details') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4">
+
+                <h1 class="text-2xl font-bold mb-2">{{ $classroom->name }}</h1>
+                <p><strong>Assigned Teacher:</strong> {{ $classroom->teacher->employee_number ?? 'N/A' }}</p>
+                <p><strong>Created At:</strong> {{ $classroom->created_at->format('Y-m-d') }}</p>
+                <p><strong>Updated At:</strong> {{ $classroom->updated_at->format('Y-m-d') }}</p>
+
+                <div class="mt-4">
+                    <a href="{{ route('information.seeClassroom') }}" class="text-blue-600 hover:underline">← Back to Classrooms</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</x-app-layout>
